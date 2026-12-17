@@ -1,0 +1,19 @@
+{
+  "name": "landing-contabilidade",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Demonstração: landing page com captação de contatos. Empresa fictícia.",
+  "scripts": {
+    "start": "node servidor.mjs",
+    "teste": "node testes/e2e.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs"
+  },
+  "engines": {
+    "node": ">=22.19"
+  },
+  "devDependencies": {
+    "lighthouse": "^13.8.0",
+    "playwright-core": "^1.66.0"
+  }
+}

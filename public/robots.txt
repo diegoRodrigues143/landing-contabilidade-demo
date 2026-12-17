@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+# Demonstração com empresa fictícia. Num cliente real: Allow: / e Sitemap.

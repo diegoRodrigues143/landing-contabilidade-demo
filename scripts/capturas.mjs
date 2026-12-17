@@ -1,0 +1,31 @@
+// Capturas para o portfólio (servidor no ar em URL_ALVO). node scripts/capturas.mjs
+import { chromium } from "playwright-core";
+const URL_ALVO = process.env.URL_ALVO || "http://127.0.0.1:4300/";
+const nav = await chromium.launch({ channel: "chrome" });
+const pc = await nav.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 });
+await pc.goto(URL_ALVO);
+await pc.screenshot({ path: "docs/capturas/01-computador-topo.png", caret: "initial" });
+await pc.screenshot({ path: "docs/capturas/02-computador-pagina-inteira.png", fullPage: true, caret: "initial" });
+await pc.locator("#planos").scrollIntoViewIfNeeded();
+await pc.evaluate(() => document.getElementById("planos").scrollIntoView({ block: "start" }));
+await pc.waitForTimeout(300);
+await pc.screenshot({ path: "docs/capturas/05-computador-planos.png", caret: "initial" });
+await pc.evaluate(() => document.getElementById("duvidas").scrollIntoView({ block: "start" }));
+await pc.screenshot({ path: "docs/capturas/06-computador-duvidas.png", caret: "initial" });
+// Envio de exemplo com dados fictícios (o servidor de captura usa um banco temporário).
+await pc.fill("#nome", "Cliente Demonstração"); await pc.fill("#email", "cliente@exemplo.test"); await pc.fill("#telefone", "11955550142");
+await pc.selectOption("#perfil", "mei"); await pc.selectOption("#plano", "essencial"); await pc.check("#aceite");
+await pc.waitForTimeout(2700);
+await pc.click("#enviar");
+await pc.locator("#resultado").filter({ hasText: "Pedido recebido" }).waitFor();
+await pc.evaluate(() => { document.getElementById("resultado").scrollIntoView({ block: "end" }); scrollBy(0, 60); });
+await pc.screenshot({ path: "docs/capturas/07-computador-envio-confirmado.png", caret: "initial" });
+const cel = await nav.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+await cel.goto(URL_ALVO);
+await cel.screenshot({ path: "docs/capturas/03-celular-topo.png", caret: "initial" });
+await cel.click("#enviar").catch(() => {});
+await cel.evaluate(() => document.getElementById("enviar").click());
+await cel.waitForTimeout(900);
+await cel.screenshot({ path: "docs/capturas/04-celular-validacao.png", caret: "initial" });
+await nav.close();
+console.log("capturas salvas em docs/capturas");
