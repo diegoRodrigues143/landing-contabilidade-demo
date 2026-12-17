@@ -3,7 +3,7 @@
 > **Projeto demonstrativo de portfólio.** A "Conta Clara Contabilidade", os preços e os serviços são **fictícios**.
 > Não é um trabalho feito para cliente. A página bloqueia buscadores (`noindex` + `robots.txt`).
 
-**Demonstração online:** _ainda não publicada_
+**Demonstração online:** https://landing-contabilidade-demo.vercel.app
 
 ![Página no computador](docs/capturas/01-computador-topo.png)
 
